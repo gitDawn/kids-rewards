@@ -21,8 +21,18 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 console.log('✅ Firebase initialized successfully');
 
-// Admin password (in production, use Firebase Auth instead)
-const ADMIN_PASSWORD = "1234"; // CHANGE THIS PASSWORD!
+// Admin password stored as a SHA-256 hash (not the plaintext).
+// To change it: compute the SHA-256 of the new password and replace the value below.
+const ADMIN_PASSWORD_HASH = "beb9d115913b25d4f660be3a413eb74e2272e8e2d140d4608fbed520f12376a8";
+
+// Compute the SHA-256 of a string and return it as a hex string.
+async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const buffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+}
 
 // State
 let isAdmin = false;
@@ -220,9 +230,10 @@ function showScreen(screen) {
 }
 
 // Authentication
-function login() {
+async function login() {
     const password = adminPassword.value;
-    if (password === ADMIN_PASSWORD) {
+    const passwordHash = await sha256Hex(password);
+    if (passwordHash === ADMIN_PASSWORD_HASH) {
         isAdmin = true;
         // Ask the browser to save the credentials (Credential Management API)
         if (window.PasswordCredential) {
