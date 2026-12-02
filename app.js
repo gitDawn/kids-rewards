@@ -230,7 +230,6 @@ function login() {
         document.getElementById('tasksScreen').classList.add('hidden');
         adminPanel.classList.remove('hidden');
         adminToggle.textContent = 'חזרה למסך הראשי';
-        adminPassword.value = '';
         loginError.classList.add('hidden');
     } else {
         loginError.classList.remove('hidden');
