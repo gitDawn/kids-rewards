@@ -17,9 +17,12 @@
         <div id="loginModal" class="modal hidden">
             <div class="modal-content">
                 <h2>כניסה למנהל</h2>
-                <input type="password" id="adminPassword" placeholder="סיסמה">
-                <button id="loginBtn">התחבר</button>
-                <button id="cancelLoginBtn">ביטול</button>
+                <form id="loginForm">
+                    <input type="text" id="adminUser" name="username" autocomplete="username" value="admin" placeholder="שם משתמש">
+                    <input type="password" id="adminPassword" name="password" autocomplete="current-password" placeholder="סיסמה">
+                    <button type="submit" id="loginBtn">התחבר</button>
+                    <button type="button" id="cancelLoginBtn">ביטול</button>
+                </form>
                 <p id="loginError" class="error hidden">סיסמה שגויה</p>
             </div>
         </div>

@@ -172,7 +172,10 @@ function setupEventListeners() {
         }
     });
 
-    loginBtn.addEventListener('click', login);
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        login();
+    });
     cancelLoginBtn.addEventListener('click', () => {
         loginModal.classList.add('hidden');
         loginError.classList.add('hidden');
@@ -185,13 +188,6 @@ function setupEventListeners() {
     document.getElementById('awardPointsBtn').addEventListener('click', awardPoints);
     document.getElementById('addTaskBtn').addEventListener('click', addTask);
     document.getElementById('addPrizeBtn').addEventListener('click', addPrize);
-
-    // Allow Enter key to submit password
-    adminPassword.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            login();
-        }
-    });
 
     // Navigation between screens
     document.getElementById('goToShop').addEventListener('click', () => showScreen('shop'));
