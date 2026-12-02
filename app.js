@@ -224,6 +224,17 @@ function login() {
     const password = adminPassword.value;
     if (password === ADMIN_PASSWORD) {
         isAdmin = true;
+        // Ask the browser to save the credentials (Credential Management API)
+        if (window.PasswordCredential) {
+            try {
+                const cred = new PasswordCredential({
+                    id: document.getElementById('adminUser').value || 'admin',
+                    password: password,
+                    name: 'מנהל האתר'
+                });
+                navigator.credentials.store(cred);
+            } catch (e) { /* not supported, ignore */ }
+        }
         loginModal.classList.add('hidden');
         document.getElementById('homeScreen').classList.add('hidden');
         document.getElementById('shopScreen').classList.add('hidden');
